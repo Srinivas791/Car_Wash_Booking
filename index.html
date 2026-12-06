@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LustreBay — Car Wash &amp; Precision Detailing Booking System</title>
+  <meta
+    name="description"
+    content="Book express studio car washes, ceramic detailing, and mobile doorstep washes online in seconds with live bay availability."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeLink" aria-label="LustreBay Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#lbGrad)" />
+            <path
+              d="M8.5 18.5C9.5 14.2 12.2 12 16 12C19.8 12 22.5 14.2 23.5 18.5"
+              stroke="white"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M7 19.5H25C25.8 19.5 26.5 20.2 26.5 21V22.5C26.5 23.1 26 23.5 25.5 23.5H6.5C6 23.5 5.5 23.1 5.5 22.5V21C5.5 20.2 6.2 19.5 7 19.5Z"
+              fill="white"
+            />
+            <circle cx="10.5" cy="24" r="2" fill="#0F172A" />
+            <circle cx="21.5" cy="24" r="2" fill="#0F172A" />
+            <path d="M16 6.5L17 8.5L19 9.5L17 10.5L16 12.5L15 10.5L13 9.5L15 8.5L16 6.5Z" fill="#BAE6FD" />
+            <defs>
+              <linearGradient id="lbGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284C7" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>LustreBay</strong>
+          <small>Auto Studio &amp; Wash</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#booking" class="nav-link" data-view="customer">Book Wash</a>
+        <a href="#packages" class="nav-link" data-view="customer">Packages</a>
+        <a href="#membership" class="nav-link" data-view="customer">Wash Club</a>
+        <a href="#my-bookings" class="nav-link" data-view="customer">
+          My Bookings
+          <span class="nav-badge" id="myBookingsBadge">0</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="toggleStaffViewBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M3 4.75A1.75 1.75 0 014.75 3h10.5A1.75 1.75 0 0117 4.75v10.5A1.75 1.75 0 0115.25 17H4.75A1.75 1.75 0 013 15.25V4.75zM5.5 6.5v7h9v-7h-9z" />
+          </svg>
+          <span>Bay Dashboard</span>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm" id="headerBookBtn">Book Slot</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#booking" class="mobile-nav-link">Book Wash</a>
+      <a href="#packages" class="mobile-nav-link">Packages</a>
+      <a href="#membership" class="mobile-nav-link">Wash Club</a>
+      <a href="#my-bookings" class="mobile-nav-link">My Bookings</a>
+      <button type="button" class="btn btn-outline btn-full" id="mobileStaffToggleBtn">
+        Open Bay Dashboard
+      </button>
+    </div>
+  </header>
+
+  <!-- CUSTOMER STOREFRONT VIEW -->
+  <main id="customerView">
+    <!-- Hero Section -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="heroBayStatusText">Live Bays Open • Next Slot Available Today</span>
+          </div>
+          <h1>
+            Precision Car Wash &amp; Studio Detailing,
+            <span class="text-gradient">Booked in 60 Seconds.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Reserve an express soft-touch foam wash, ceramic gloss detail, or doorstep mobile wash
+            with real-time bay availability, upfront pricing, and zero wait time.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#booking" class="btn btn-primary btn-lg">
+              Reserve Your Wash Slot
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+            <a href="#packages" class="btn btn-outline btn-lg">Compare Packages</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>4.9 / 5</strong>
+              <span>2,840+ Verified Washes</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>25 Min</strong>
+              <span>Express Studio Turnaround</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>100% DI</strong>
+              <span>Spot-Free Filtered Water</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              src="assets/hero-wash.jpg"
+              alt="Glossy dark sports sedan inside LustreBay detailing bay with aqua LED lighting and foam sheen"
+              class="hero-img"
+            />
+            <div class="hero-floating-card top-card">
+              <div class="fc-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div>
+                <small>Next Open Slot</small>
+                <strong id="heroNextSlot">Today • Loading...</strong>
+              </div>
+            </div>
+            <div class="hero-floating-card bottom-card">
+              <div>
+                <small>Promo Code Active</small>
+                <strong>SHINE15 — 15% Off First Online Wash</strong>
+              </div>
+              <button type="button" class="btn btn-xs btn-primary" id="heroApplyPromoBtn">
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Step Interactive Booking System -->
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Real-Time Reservation Engine</span>
+          <h2>Book Your Car Wash</h2>
+          <p>
+            Choose your vehicle class, wash package, studio bay or mobile service, and lock in an
+            exact time slot.
+          </p>
+        </div>
+
+        <!-- Stepper Header -->
+        <div class="booking-stepper" role="tablist" aria-label="Booking Steps">
+          <button type="button" class="step-pill active" data-step="1" id="stepPill1">
+            <span class="step-num">1</span>
+            <span class="step-label">Vehicle</span>
+          </button>
+          <span class="step-connector" aria-hidden="true"></span>
+          <button type="button" class="step-pill" data-step="2" id="stepPill2">
+            <span class="step-num">2</span>
+            <span class="step-label">Package &amp; Add-Ons</span>
+          </button>
+          <span class="step-connector" aria-hidden="true"></span>
+          <button type="button" class="step-pill" data-step="3" id="stepPill3">
+            <span class="step-num">3</span>
+            <span class="step-label">Bay &amp; Time</span>
+          </button>
+          <span class="step-connector" aria-hidden="true"></span>
+          <button type="button" class="step-pill" data-step="4" id="stepPill4">
+            <span class="step-num">4</span>
+            <span class="step-label">Confirm</span>
+          </button>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Left Interactive Wizard Panel -->
+          <div class="booking-wizard card" id="bookingWizard">
+            <!-- STEP 1: Vehicle Type -->
+            <div class="wizard-step active" id="wizardStep1" data-step="1">
+              <div class="step-title-row">
+                <div>
+                  <h3>1. Select Your Vehicle Class</h3>
+                  <p class="muted">
+                    Pricing and bay duration calibrate automatically based on vehicle size.
+                  </p>
+                </div>
+              </div>
+              <div class="vehicle-grid" id="vehicleGrid"></div>
+            </div>
+
+            <!-- STEP 2: Package & Add-Ons -->
+            <div class="wizard-step" id="wizardStep2" data-step="2" hidden>
+              <div class="step-title-row">
+                <div>
+                  <h3>2. Choose a Wash Package</h3>
+                  <p class="muted">All washes include pH-neutral snow foam &amp; microfiber hand dry.</p>
+                </div>
+              </div>
+              <div class="package-select-grid" id="packageSelectGrid"></div>
+
+              <div class="addons-block">
+                <div class="addons-header">
+                  <h4>Optional Studio Add-Ons</h4>
+                  <span class="muted">Tap any add-on to include it in your wash</span>
+                </div>
+                <div class="addons-grid" id="addonsGrid"></div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Location, Date & Time -->
+            <div class="wizard-step" id="wizardStep3" data-step="3" hidden>
+              <div class="step-title-row">
+                <div>
+                  <h3>3. Pick Service Mode, Date &amp; Time Slot</h3>
+                  <p class="muted">Live bay availability updates immediately as slots are booked.</p>
+                </div>
+              </div>
+
+              <div class="service-mode-toggle" role="group" aria-label="Service Mode">
+                <button
+                  type="button"
+                  class="mode-btn active"
+                  data-mode="studio"
+                  id="modeStudioBtn"
+                >
+                  <strong>In-Studio Wash Bay</strong>
+                  <span>Drop in at our climate-controlled bays</span>
+                </button>
+                <button
+                  type="button"
+                  class="mode-btn"
+                  data-mode="mobile"
+                  id="modeMobileBtn"
+                >
+                  <strong>Mobile Doorstep Van (+$15)</strong>
+                  <span>We bring filtered water &amp; power to you</span>
+                </button>
+              </div>
+
+              <div class="location-panel" id="studioLocationPanel">
+                <label for="branchSelect" class="field-label">Select Studio Location</label>
+                <select id="branchSelect" class="form-control"></select>
+              </div>
+
+              <div class="location-panel" id="mobileAddressPanel" hidden>
+                <label for="mobileAddressInput" class="field-label">
+                  Service Street Address (Home or Office)
+                </label>
+                <input
+                  type="text"
+                  id="mobileAddressInput"
+                  class="form-control"
+                  placeholder="e.g., 742 Evergreen Terrace, Suite 4B"
+                />
+              </div>
+
+              <div class="datetime-block">
+                <div class="date-header-row">
+                  <label class="field-label">Select Date</label>
+                  <input type="date" id="dateInputFallback" class="form-control form-control-sm" />
+                </div>
+                <div class="date-strip" id="dateStrip"></div>
+              </div>
+
+              <div class="timeslot-block">
+                <div class="timeslot-legend">
+                  <label class="field-label">Available Time Slots</label>
+                  <div class="legend-items">
+                    <span><i class="dot available"></i> Available</span>
+                    <span><i class="dot selected"></i> Selected</span>
+                    <span><i class="dot booked"></i> Full</span>
+                  </div>
+                </div>
+                <div class="timeslot-grid" id="timeSlotGrid"></div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Customer Info & Payment -->
+            <div class="wizard-step" id="wizardStep4" data-step="4" hidden>
+              <div class="step-title-row">
+                <div>
+                  <h3>4. Driver Details &amp; Checkout</h3>
+                  <p class="muted">We'll generate an instant digital bay pass and receipt.</p>
+                </div>
+              </div>
+
+              <form id="bookingDetailsForm" class="details-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="customerName" class="field-label">Full Name *</label>
+                    <input
+                      type="text"
+                      id="customerName"
+                      class="form-control"
+                      placeholder="Alex Rivera"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="customerPhone" class="field-label">Mobile Number *</label>
+                    <input
+                      type="tel"
+                      id="customerPhone"
+                      class="form-control"
+                      placeholder="(555) 234-5678"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="customerEmail" class="field-label">Email Address *</label>
+                    <input
+                      type="email"
+                      id="customerEmail"
+                      class="form-control"
+                      placeholder="alex@example.com"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="vehicleModel" class="field-label">Vehicle Make &amp; Model *</label>
+                    <input
+                      type="text"
+                      id="vehicleModel"
+                      class="form-control"
+                      placeholder="e.g., Tesla Model 3 / Midnight Silver"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="licensePlate" class="field-label">License Plate *</label>
+                    <input
+                      type="text"
+                      id="licensePlate"
+                      class="form-control uppercase-input"
+                      placeholder="ABC-4829"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="promoInput" class="field-label">Promo Code (Optional)</label>
+                    <div class="promo-row">
+                      <input
+                        type="text"
+                        id="promoInput"
+                        class="form-control uppercase-input"
+                        placeholder="Try SHINE15 or FIRST10"
+                      />
+                      <button type="button" class="btn btn-outline" id="applyPromoBtn">
+                        Apply
+                      </button>
+                    </div>
+                    <small class="promo-feedback" id="promoFeedback"></small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingNotes" class="field-label">Special Care Notes (Optional)</label>
+                  <textarea
+                    id="bookingNotes"
+                    class="form-control"
+                    rows="2"
+                    placeholder="e.g., Folding mirrors manually, child seat in rear, extra bug removal on bumper"
+                  ></textarea>
+                </div>
+
+                <div class="payment-section">
+                  <label class="field-label">Payment Method</label>
+                  <div class="payment-options">
+                    <label class="payment-card">
+                      <input type="radio" name="paymentMethod" value="Pay at Bay" checked />
+                      <span>
+                        <strong>Pay at Bay (Arrival)</strong>
+                        <small>Card, Apple Pay, or Cash after inspection</small>
+                      </span>
+                    </label>
+                    <label class="payment-card">
+                      <input type="radio" name="paymentMethod" value="Online Card" />
+                      <span>
+                        <strong>Pre-Authorize Card Online</strong>
+                        <small>Express drive-out with zero counter stop</small>
+                      </span>
+                    </label>
+                    <label class="payment-card">
+                      <input type="radio" name="paymentMethod" value="Wash Club Pass" />
+                      <span>
+                        <strong>Wash Club Member Pass</strong>
+                        <small>Redeem against active monthly membership</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Wizard Navigation Footer -->
+            <div class="wizard-footer">
+              <button type="button" class="btn btn-ghost" id="prevStepBtn" disabled>
+                &larr; Previous
+              </button>
+              <div class="wizard-footer-right">
+                <span class="step-indicator-text" id="stepIndicatorText">Step 1 of 4</span>
+                <button type="button" class="btn btn-primary" id="nextStepBtn">
+                  Continue &rarr;
+                </button>
+                <button type="button" class="btn btn-primary" id="confirmBookingBtn" hidden>
+                  Confirm &amp; Lock Slot
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Live Summary -->
+          <aside class="booking-summary card" aria-label="Live Booking Summary">
+            <div class="summary-header">
+              <h3>Booking Summary</h3>
+              <span class="badge badge-sky" id="summaryDurationBadge">25 min est.</span>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-item">
+                <span>Vehicle Class</span>
+                <strong id="sumVehicle">Sedan / Coupe</strong>
+              </div>
+              <div class="summary-item">
+                <span>Wash Package</span>
+                <strong id="sumPackage">Signature Studio Wash</strong>
+              </div>
+              <div class="summary-item summary-addons-row">
+                <span>Add-Ons</span>
+                <div id="sumAddons" class="sum-addons-list">None selected</div>
+              </div>
+              <div class="summary-item">
+                <span>Service Location</span>
+                <strong id="sumLocation">Downtown Flagship Studio</strong>
+              </div>
+              <div class="summary-item">
+                <span>Date &amp; Time</span>
+                <strong id="sumDateTime">Select a slot</strong>
+              </div>
+            </div>
+
+            <div class="summary-breakdown">
+              <div class="breakdown-row">
+                <span>Package + Vehicle Adj.</span>
+                <span id="sumBasePrice">$49.00</span>
+              </div>
+              <div class="breakdown-row" id="sumAddonsPriceRow" hidden>
+                <span>Selected Add-Ons</span>
+                <span id="sumAddonsPrice">$0.00</span>
+              </div>
+              <div class="breakdown-row" id="sumMobileFeeRow" hidden>
+                <span>Mobile Van Dispatch</span>
+                <span>$15.00</span>
+              </div>
+              <div class="breakdown-row discount" id="sumDiscountRow" hidden>
+                <span id="sumDiscountLabel">Promo Discount</span>
+                <span id="sumDiscountValue">-$0.00</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Estimated Tax (8%)</span>
+                <span id="sumTax">$3.92</span>
+              </div>
+              <div class="breakdown-total">
+                <span>Estimated Total</span>
+                <strong id="sumTotal">$52.92</strong>
+              </div>
+            </div>
+
+            <div class="summary-guarantee">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>Free rescheduling or cancellation up to 2 hours before your slot.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Showcase Section -->
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Transparent Studio Menu</span>
+          <h2>Wash &amp; Detailing Packages</h2>
+          <p>
+            Base prices shown for Sedan / Coupe. Click any package to pre-load it directly into the
+            booking wizard.
+          </p>
+        </div>
+        <div class="showcase-packages-grid" id="showcasePackagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Unlimited Wash Club Membership -->
+    <section class="section" id="membership">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Unlimited Monthly Care</span>
+          <h2>LustreBay Wash Club</h2>
+          <p>Wash as often as you drive with priority member lanes and zero cancellation fees.</p>
+          <div class="billing-toggle" role="group" aria-label="Billing Cycle">
+            <button type="button" class="billing-btn active" data-billing="monthly" id="billMonthlyBtn">
+              Monthly
+            </button>
+            <button type="button" class="billing-btn" data-billing="annual" id="billAnnualBtn">
+              Annual <span class="save-pill">Save 20%</span>
+            </button>
+          </div>
+        </div>
+        <div class="membership-grid" id="membershipGrid"></div>
+      </div>
+    </section>
+
+    <!-- My Bookings Portal -->
+    <section class="section section-alt" id="my-bookings">
+      <div class="container">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">Manage Reservations</span>
+            <h2>My Bookings &amp; Digital Passes</h2>
+            <p class="muted">
+              Look up any booking by ID, driver name, phone, or plate to view your pass, reschedule,
+              or cancel.
+            </p>
+          </div>
+          <div class="lookup-bar">
+            <input
+              type="search"
+              id="bookingLookupInput"
+              class="form-control"
+              placeholder="Search ID (e.g. LB-4821), plate, or name..."
+            />
+            <button type="button" class="btn btn-outline btn-sm" id="lookupClearBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="my-bookings-grid" id="myBookingsList"></div>
+      </div>
+    </section>
+
+    <!-- How It Works & FAQ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="how-faq-grid">
+          <div>
+            <span class="eyebrow">Seamless Studio Experience</span>
+            <h2>How LustreBay Works</h2>
+            <div class="process-list">
+              <div class="process-item">
+                <span class="process-num">01</span>
+                <div>
+                  <h4>Reserve Your Exact Window</h4>
+                  <p>Pick your vehicle size, wash package, and an open bay time with zero surprise fees.</p>
+                </div>
+              </div>
+              <div class="process-item">
+                <span class="process-num">02</span>
+                <div>
+                  <h4>Scan Your Digital Bay Pass</h4>
+                  <p>Pull into your assigned studio lane or meet our mobile van—your bay checklist is ready.</p>
+                </div>
+              </div>
+              <div class="process-item">
+                <span class="process-num">03</span>
+                <div>
+                  <h4>Spot-Free Inspection &amp; Drive</h4>
+                  <p>We finish with deionized air drying and a 12-point gloss check before handing back keys.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-box card">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list" id="faqList">
+              <details open>
+                <summary>Do you use automated bristle brushes?</summary>
+                <p>
+                  Never. Every studio wash uses touchless high-pressure pre-rinse, pH-neutral snow
+                  foam, and fresh two-bucket microfiber mitts to prevent swirl marks.
+                </p>
+              </details>
+              <details>
+                <summary>How does Mobile Doorstep service work?</summary>
+                <p>
+                  Our self-contained vans carry deionized spot-free water, quiet battery power, and
+                  foam cannons—just park in a driveway or permitted lot.
+                </p>
+              </details>
+              <details>
+                <summary>Can I reschedule or cancel my slot online?</summary>
+                <p>
+                  Yes! Scroll to <strong>My Bookings</strong> anytime to move your reservation to a
+                  new time slot or cancel free of charge.
+                </p>
+              </details>
+              <details>
+                <summary>What happens if it rains within 24 hours?</summary>
+                <p>
+                  Signature, Ceramic Gloss, and Showroom packages include our 24-Hour Rain Guarantee—stop
+                  by any studio for a complimentary exterior rinse and blow-dry.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STAFF / BAY OPERATIONS DASHBOARD VIEW -->
+  <main id="staffView" hidden>
+    <section class="section staff-section">
+      <div class="container">
+        <div class="staff-header">
+          <div>
+            <span class="eyebrow">Studio Operations Control</span>
+            <h2>Bay Schedule &amp; Booking Manager</h2>
+            <p class="muted">
+              Live queue synced with customer reservations. Check in vehicles, advance bay stages,
+              or add walk-ins.
+            </p>
+          </div>
+          <div class="staff-header-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="resetDemoDataBtn">
+              Reset Demo Data
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="staffQuickAddBtn">
+              + Walk-In Booking
+            </button>
+            <button type="button" class="btn btn-dark btn-sm" id="returnToStorefrontBtn">
+              &larr; Storefront View
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card card">
+            <small>Active / Upcoming</small>
+            <strong id="kpiActiveCount">0</strong>
+            <span class="kpi-sub">Confirmed &amp; waiting</span>
+          </div>
+          <div class="kpi-card card">
+            <small>Currently In Bays</small>
+            <strong id="kpiInBayCount">0</strong>
+            <span class="kpi-sub">Washing &amp; QC stage</span>
+          </div>
+          <div class="kpi-card card">
+            <small>Completed Washes</small>
+            <strong id="kpiCompletedCount">0</strong>
+            <span class="kpi-sub">Finished vehicles</span>
+          </div>
+          <div class="kpi-card card">
+            <small>Booked Revenue</small>
+            <strong id="kpiRevenue">$0.00</strong>
+            <span class="kpi-sub">Excl. cancelled slots</span>
+          </div>
+        </div>
+
+        <!-- Live Bay Monitor Strip -->
+        <div class="bay-monitor card">
+          <div class="bay-monitor-head">
+            <h3>Live Studio Bay Status</h3>
+            <span class="muted">4 Active Service Lanes</span>
+          </div>
+          <div class="bay-cards-grid" id="bayMonitorGrid"></div>
+        </div>
+
+        <!-- Filter & Table -->
+        <div class="staff-table-card card">
+          <div class="staff-toolbar">
+            <input
+              type="search"
+              id="staffSearchInput"
+              class="form-control"
+              placeholder="Filter by ID, driver, plate, or vehicle..."
+            />
+            <select id="staffBranchFilter" class="form-control">
+              <option value="all">All Locations</option>
+            </select>
+            <select id="staffStatusFilter" class="form-control">
+              <option value="all">All Statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="In Bay">In Bay</option>
+              <option value="Quality Check">Quality Check</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <input type="date" id="staffDateFilter" class="form-control" title="Filter by date" />
+          </div>
+
+          <div class="table-responsive">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Date &amp; Time</th>
+                  <th>Driver &amp; Vehicle</th>
+                  <th>Package &amp; Location</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffBookingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-text">
+            <strong>LustreBay Auto Studio</strong>
+            <small>Spot-Free Precision Car Care</small>
+          </span>
+        </div>
+        <p class="footer-desc">
+          Three climate-controlled studio branches plus mobile detailing vans serving the metro area
+          7 days a week, 8:00 AM – 6:30 PM.
+        </p>
+      </div>
+      <div>
+        <h4>Studio Locations</h4>
+        <ul class="footer-list">
+          <li>Downtown Flagship — 410 Mercer St</li>
+          <li>Westside Express Hub — 1890 Harbor Blvd</li>
+          <li>Northgate Ceramic Studio — 85 Summit Ave</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Actions</h4>
+        <ul class="footer-list">
+          <li><a href="#booking">Book a Time Slot</a></li>
+          <li><a href="#packages">View Wash Packages</a></li>
+          <li><a href="#my-bookings">Manage My Bookings</a></li>
+          <li><button type="button" class="footer-link-btn" id="footerStaffBtn">Staff Bay Dashboard</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 LustreBay Auto Studio. All bookings stored locally in your browser.</span>
+      <span>Promo codes: <code>SHINE15</code> (15% off) &bull; <code>FIRST10</code> ($10 off)</span>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation / Digital Pass Modal -->
+  <div class="modal-backdrop" id="confirmationModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalPassTitle">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div class="modal-success-badge">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>Reservation Confirmed</span>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeConfirmModalBtn" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="pass-body" id="printablePassArea">
+        <div class="pass-top">
+          <div>
+            <small class="muted">Digital Bay Pass</small>
+            <h3 id="modalPassTitle">LB-2026-0000</h3>
+            <span class="status-tag status-confirmed" id="modalPassStatus">Confirmed</span>
+          </div>
+          <div class="pass-qr" id="modalPassQr" aria-label="Booking QR Pass"></div>
+        </div>
+
+        <div class="pass-details-grid" id="modalPassDetails"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="downloadIcsBtn">
+          Add to Calendar (.ics)
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="printPassBtn">
+          Print Pass
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="doneModalBtn">
+          View in My Bookings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal-backdrop" id="rescheduleModal" hidden role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">
+    <div class="modal-dialog card modal-sm">
+      <div class="modal-header">
+        <div>
+          <small class="muted">Update Appointment</small>
+          <h3 id="rescheduleModalTitle">Reschedule Booking</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeRescheduleBtn" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+      <div class="reschedule-body">
+        <p class="muted" id="rescheduleBookingMeta"></p>
+        <div class="form-group">
+          <label for="rescheduleDateInput" class="field-label">New Date</label>
+          <input type="date" id="rescheduleDateInput" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="field-label">Available Time Slots</label>
+          <div class="timeslot-grid" id="rescheduleTimeGrid"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="cancelRescheduleBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveRescheduleBtn">
+          Save New Time
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
